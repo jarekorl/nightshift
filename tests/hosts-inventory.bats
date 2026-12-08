@@ -72,12 +72,17 @@ case "$name" in
         ;;
     esac
     ;;
+  omp)
+    case "${1:-}" in
+      --version) printf '%s\n' 'omp/19.4.9'; exit 0 ;;
+    esac
+    ;;
 esac
 exit 0
 EOF
   chmod +x "$bin/cli"
   local n
-  for n in claude codex agent agy; do
+  for n in claude codex agent agy omp; do
     cp "$bin/cli" "$bin/$n"
     chmod +x "$bin/$n"
   done
@@ -119,6 +124,13 @@ version 2026.12.04-3564be9
 signed-in yes
 model auto default
 model gpt-5.3-codex
+
+host omp
+cli omp
+installed yes
+version 19.4.9
+signed-in unknown
+model default
 EOF
 }
 
@@ -152,8 +164,8 @@ EOF
   [ "$status" -eq 0 ]
   printf '%s\n' "$output" | grep -q 'signed-in no'
   printf '%s\n' "$output" | grep -q 'signed-in unknown'
-  # Claude and Codex have no list. Cursor's list came back empty. Each is default only.
-  [ "$(printf '%s\n' "$output" | grep -c '^model default$')" -eq 3 ]
+  # Claude, Codex and omp have no list. Cursor's list came back empty. Each is default only.
+  [ "$(printf '%s\n' "$output" | grep -c '^model default$')" -eq 4 ]
   ! printf '%s\n' "$output" | grep -q '^model auto' || false
   printf '%s\n' "$output" | grep -q '^model gemini-4-hydrogen-high$'
 }

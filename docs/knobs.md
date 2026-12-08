@@ -150,13 +150,14 @@ The generated file always carries four native question names:
     "AskUserQuestion": "Park the question with a sensible default and continue.",
     "request_user_input": "Park the question with a sensible default and continue.",
     "AskQuestion": "Park the question with a sensible default and continue.",
-    "ask_question": "Park the question with a sensible default and continue."
+    "ask_question": "Park the question with a sensible default and continue.",
+    "ask": "Park the question with a sensible default and continue."
   }
 }
 ```
 
 `AskUserQuestion` controls Claude Code; `request_user_input` controls Codex; `AskQuestion`
-controls Cursor; `ask_question` controls Antigravity. They are separate on purpose, so each may have
+controls Cursor; `ask_question` controls Antigravity; `ask` controls Oh My Pi. They are separate on purpose, so each may have
 different wording. Cursor runs no hook for its Questions card, so its entry is the owner's answer
 with nothing to enforce it. Keep all four keys present: delete one and that host's question tool reports an invalid configuration instead of
 applying an invisible default. Set its value to `""` to allow the question tool.

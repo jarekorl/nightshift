@@ -1,0 +1,8 @@
+{
+  "name": "nightshift",
+  "version": "0.53.0",
+  "private": true,
+  "omp": {
+    "extensions": ["./omp/nightshift-most.ts"]
+  }
+}

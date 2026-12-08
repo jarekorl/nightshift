@@ -216,6 +216,8 @@ ns_hosts_version_token() {
   for tok in $line; do
     case "$tok" in
       [0-9]*) printf '%s' "$tok"; return 0 ;;
+      # A name/version token, as omp prints it.
+      [a-z]*/[0-9]*) printf '%s' "${tok#*/}"; return 0 ;;
     esac
   done
   printf '%s' "$line"

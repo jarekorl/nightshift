@@ -161,7 +161,7 @@ morning review.
 
 That mechanical policy is explicit in `rules.json`: `toolDeny.AskUserQuestion` controls Claude
 Code, `toolDeny.request_user_input` controls Codex, `toolDeny.AskQuestion` controls Cursor, and
-`toolDeny.ask_question` controls Antigravity. A non-empty value denies that exact tool with the owner's
+`toolDeny.ask_question` controls Antigravity, and `toolDeny.ask` controls Oh My Pi. A non-empty value denies that exact tool with the owner's
 message; an empty value allows it. Cursor runs no hook for its Questions card, so nothing enforces
 its entry there: Start says so, and the agent parks instead of opening it. The
 [tool-rules reference](knobs.md#tool-rules) explains the remaining contract text an owner changes

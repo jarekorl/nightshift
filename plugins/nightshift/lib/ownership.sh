@@ -1177,6 +1177,8 @@ ns_worker_extra_value() {
       --model) want=model ;;
       --effort=*) [ "$kind" = effort ] && { printf '%s' "${tok#--effort=}"; return 0; } ;;
       --effort) want=effort ;;
+      --thinking=*) [ "$host" = omp ] && [ "$kind" = effort ] && { printf '%s' "${tok#--thinking=}"; return 0; } ;;
+      --thinking) [ "$host" = omp ] && [ "$kind" = effort ] && want=effort ;;
       -m) [ "$host" = codex ] && [ "$kind" = model ] && want=model ;;
       -c) [ "$host" = codex ] && [ "$kind" = effort ] && want=config ;;
     esac
@@ -1281,6 +1283,12 @@ ns_worker_launch_choice() {
       NS_WORKER_CHOICE_MODEL="$model"
       NS_WORKER_CHOICE_EFFORT="$effort"
       ;;
+    omp)
+      [ -z "$model" ] || NS_WORKER_FLAGS+=(--model "$model")
+      [ -z "$effort" ] || NS_WORKER_FLAGS+=(--thinking "$effort")
+      NS_WORKER_CHOICE_MODEL="$model"
+      NS_WORKER_CHOICE_EFFORT="$effort"
+      ;;
     *)
       [ -z "$model" ] || NS_WORKER_FLAGS+=(--model "$model")
       [ -z "$effort" ] || NS_WORKER_FLAGS+=(--effort "$effort")
@@ -1317,7 +1325,7 @@ ns_worker_revival_flags() {
   [ $# -gt 0 ] || return 0
   base="${1##*/}"
   case "$base" in
-    claude | codex | agent | cursor-agent | agy | antigravity) ;;
+    claude | codex | agent | cursor-agent | agy | antigravity | omp) ;;
     *) return 0 ;;
   esac
   f="$(ns_layout_path "$ns" worker-result 2>/dev/null || true)"
@@ -2693,7 +2701,7 @@ ns_coordinator_limit_reset() { # <host> <record>
   case "$1" in
     codex) reset="$(ns_codex_limit_reset "$2" 2>/dev/null || true)" ;;
     claude) reset="$(ns_claude_limit_reset "$2" 2>/dev/null || true)" ;;
-    cursor | antigravity) reset="$(ns_coordinator_reported_reset "$2")" ;;
+    cursor | antigravity | omp) reset="$(ns_coordinator_reported_reset "$2")" ;;
     *) reset=0 ;;
   esac
   case "$reset" in '' | *[!0-9]*) printf '0' ;; *) printf '%s' "$reset" ;; esac

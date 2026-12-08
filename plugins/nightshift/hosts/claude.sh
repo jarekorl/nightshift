@@ -10,9 +10,10 @@ NS_HOST_PLUGIN_DIR='.claude/plugins'
 NS_HOST_MANIFEST_DIR='.claude-plugin'
 NS_HOST_PROJECT_ENV='CLAUDE_PROJECT_DIR'
 # Variables whose presence says a command runs under this host. Cursor also sets CLAUDE_PROJECT_DIR as
-# a compatibility alias, so this host's signals count only where Cursor's are absent.
+# a compatibility alias, and omp sets CLAUDECODE in its shells, so this host's signals count only
+# where neither host's own are present.
 NS_HOST_DETECT_ENV='CLAUDE_PROJECT_DIR CLAUDECODE CLAUDE_PLUGIN_ROOT'
-NS_HOST_DETECT_MASKED_BY='cursor'
+NS_HOST_DETECT_MASKED_BY='cursor omp'
 NS_HOST_INPUT_ENV=''
 NS_HOST_TRANSCRIPT_ENV=''
 NS_HOST_IN_SESSION='.session_id'
